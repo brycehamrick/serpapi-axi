@@ -1,0 +1,57 @@
+{
+  "name": "serpapi-axi",
+  "version": "0.1.0",
+  "description": "AXI-compliant CLI wrapper around the official serpapi-cli - search any SerpApi engine, extract, map, and crawl web pages, look up locations, upload images for Google Lens, inspect archives, and check account quota with token-efficient TOON output.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bryce Hamrick",
+  "keywords": [
+    "axi",
+    "serpapi",
+    "serp",
+    "search",
+    "cli",
+    "agent",
+    "toon",
+    "extract",
+    "crawl",
+    "google-lens"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brycehamrick/serpapi-axi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brycehamrick/serpapi-axi/issues"
+  },
+  "homepage": "https://github.com/brycehamrick/serpapi-axi#readme",
+  "bin": {
+    "serpapi-axi": "bin/serpapi-axi.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "skill:check": "node scripts/check-skill.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run skill:check && npm run build"
+  },
+  "dependencies": {
+    "axi-sdk-js": "^0.1.11"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
